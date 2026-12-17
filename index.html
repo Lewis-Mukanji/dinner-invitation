@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yvette, dinner tonight?</title>
+<meta name="claude:search" content="A playful animated dinner-date invitation over a beach photo, asking Yvette to dinner with Yes and No buttons. The No button spins and runs away whenever someone tries to press it. Saying yes sets off hearts and music and reveals a sealed, see-through aged parchment scroll that unrolls into a love letter over a photo of the couple, with falling rose petals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=IM+Fell+English:ital@0;1&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#071f38;--rose:#e2335f;--blush:#ff9fb6;--ink:#2e1405;--wax:#9e1230}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:17px/1.55 Outfit,system-ui,sans-serif;color:#fff;background:var(--deep);overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.stage{position:fixed;inset:0;display:grid;place-items:end center;padding:24px 16px calc(28px + env(safe-area-inset-bottom));transition:opacity 1.2s,visibility 1.2s}
+.stage.off{opacity:0;visibility:hidden;pointer-events:none}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;animation:drift 22s ease-in-out infinite alternate;z-index:-2}
+.bg::after{content:"";position:absolute;inset:0;transition:background 2s}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-1.5%)}}
+
+#ask .bg{background-image:url(images/yvette.jpg)}
+#ask .bg::after{background:linear-gradient(180deg,rgba(7,31,56,.05) 30%,rgba(7,31,56,.55) 62%,rgba(7,31,56,.92))}
+
+.card{position:relative;z-index:10;width:min(100%,520px);text-align:center;padding:18px 20px 16px;border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both .3s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#ff9fb6 80%,#fff 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 4s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--a:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}}
+.name{font:400 clamp(52px,13vw,96px)/1 "Pinyon Script",cursive;margin:0;color:#fff;text-shadow:0 4px 30px rgba(226,51,95,.7)}
+.name span{display:inline-block;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both,bob 3s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotate(-12deg) scale(.4)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.q{font-size:clamp(19px,5vw,26px);font-weight:600;margin:6px 0 16px;line-height:1.25;animation:rise 1s both 1.4s}
+.btns{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;min-height:64px;animation:rise 1s both 1.8s}
+#yes{border:0;border-radius:999px;padding:14px 38px;font-size:20px;font-weight:600;color:#fff;background:linear-gradient(135deg,#ff5f86,var(--rose));box-shadow:0 8px 28px rgba(226,51,95,.55);transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:beat 1.6s ease-in-out infinite}
+#yes:hover{filter:brightness(1.08)}
+@keyframes beat{0%,100%{box-shadow:0 8px 28px rgba(226,51,95,.55)}50%{box-shadow:0 8px 44px rgba(255,95,134,.95)}}
+#no{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:12px 30px;font-size:18px;color:#fff;background:rgba(255,255,255,.14);transition:left .45s cubic-bezier(.3,1.4,.5,1),top .45s cubic-bezier(.3,1.4,.5,1),transform .45s;z-index:20;touch-action:none}
+#no.loose{position:fixed}
+.hint{min-height:24px;margin:10px 0 0;font-size:15px;color:var(--blush);transition:opacity .3s}
+
+/* hearts, sparkles, petals */
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.h{position:absolute;bottom:-40px;width:var(--s);height:var(--s);opacity:.85;animation:float var(--d) linear forwards}
+.h::before,.burst::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:polygon(50% 92%,12% 56%,4% 36%,10% 18%,26% 10%,40% 14%,50% 26%,60% 14%,74% 10%,90% 18%,96% 36%,88% 56%)}
+@keyframes float{to{transform:translate(var(--x),calc(-100vh - 80px)) rotate(var(--r));opacity:0}}
+.burst{position:fixed;width:18px;height:18px;pointer-events:none;z-index:30;animation:fly 1.4s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);opacity:0}}
+.spark{position:absolute;width:var(--s);height:var(--s);background:radial-gradient(circle,#fff 0 18%,rgba(255,230,180,.8) 30%,transparent 65%);animation:twinkle var(--d) ease-in-out forwards}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1)}}
+.petal{position:absolute;top:-40px;width:var(--s);height:calc(var(--s) * .8);background:radial-gradient(ellipse at 30% 30%,#ff8fa8,#c8183f 70%);border-radius:80% 0 80% 0;opacity:.9;animation:fall var(--d) linear forwards}
+@keyframes fall{25%{transform:translate(calc(var(--x) * .4),25vh) rotate(calc(var(--r) * .3)) rotateY(60deg)}50%{transform:translate(calc(var(--x) * -.3),50vh) rotate(calc(var(--r) * .6)) rotateY(0)}75%{transform:translate(calc(var(--x) * .6),75vh) rotate(calc(var(--r) * .8)) rotateY(70deg)}to{transform:translate(var(--x),calc(100vh + 60px)) rotate(var(--r));opacity:.6}}
+
+/* letter stage */
+#letter{place-items:center;align-content:center;overflow:hidden}
+#letter .bg{background-image:url(images/us.jpg);background-position:center 35%}
+#letter .bg::after{background:radial-gradient(ellipse at center,rgba(7,31,56,0),rgba(7,31,56,.55))}
+#letter.open .bg::after{background:radial-gradient(ellipse at center,rgba(20,8,2,.1),rgba(20,8,2,.6))}
+#letter .bg{animation:drift 22s ease-in-out infinite alternate,focus 2.4s ease-out both}
+@keyframes focus{from{filter:blur(14px) brightness(1.4);transform:scale(1.25)}}
+
+.scroll{position:relative;z-index:10;width:min(100% - 36px,480px);display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(90px) rotate(-6deg) scale(.85);transition:opacity 1s,transform 1.4s cubic-bezier(.2,.9,.25,1.15)}
+#letter.show .scroll{opacity:1;transform:none;animation:sway 6s ease-in-out 1.4s infinite}
+@keyframes sway{50%{transform:translateY(-6px) rotate(.6deg)}}
+#letter.open .scroll{animation:none}
+
+/* rolled parchment ends */
+.roll{position:relative;z-index:2;width:calc(100% + 26px);height:34px;border-radius:17px/50%;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .18  0 0 0 0 .06  0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg,#6e4a1f 0%,#b38a4e 14%,#ecd6a4 34%,#f8ebc8 44%,#d9b77c 62%,#9c723a 84%,#5a3913 100%);
+  box-shadow:0 8px 16px rgba(0,0,0,.45);filter:url(#rough-s)}
+.roll::before,.roll::after{content:"";position:absolute;top:0;width:16px;height:34px;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,#7a5426 0 1.5px,#e6cd98 1.5px 3.5px);box-shadow:inset 0 0 4px rgba(0,0,0,.5)}
+.roll::before{left:-4px}.roll::after{right:-4px}
+.roll.turn{animation:spin .25s linear infinite}
+@keyframes spin{to{background-position:0 34px,0 0}}
+
+.paper{position:relative;width:100%;max-height:0;overflow:hidden;transition:max-height 3s cubic-bezier(.45,.05,.3,1);color:var(--ink)}
+.paper::before{content:"";position:absolute;inset:0 4px;z-index:-1;filter:url(#rough);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .19  0 0 0 0 .06  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .27  0 0 0 0 .07  0 0 0 -1.6 1.05'/></filter><rect width='100%25' height='100%25' filter='url(%23b)'/></svg>"),
+    radial-gradient(ellipse at 50% 45%,rgba(250,236,200,.55),rgba(226,196,138,.55) 70%,rgba(160,112,50,.72));
+  box-shadow:inset 0 0 28px 6px rgba(92,52,14,.75),inset 0 0 6px 2px rgba(50,25,5,.8)}
+#letter.open .paper{max-height:66vh;max-height:66dvh}
+.text{max-height:66vh;max-height:66dvh;overflow-y:auto;padding:30px clamp(26px,7vw,46px) 30px;font:400 clamp(18px,4.5vw,21px)/1.5 "IM Fell English",Georgia,serif;text-shadow:0 0 6px rgba(250,236,200,.9),0 0 2px rgba(250,236,200,.9);scrollbar-width:thin;scrollbar-color:rgba(92,52,14,.5) transparent}
+.text h2{font:400 clamp(40px,10vw,54px)/1.1 "Pinyon Script",cursive;margin:0 0 12px;color:#6b0f22}
+.text p{margin:0 0 14px}
+.text p:first-of-type::first-letter{font:400 2.6em/.8 "Pinyon Script",cursive;float:left;margin:6px 6px 0 0;color:#6b0f22}
+.text .sign{font:400 clamp(32px,8vw,42px)/1.2 "Pinyon Script",cursive;color:#6b0f22;margin:18px 0 0;text-align:right}
+.text .date{display:inline-block;margin-top:6px;font:italic 400 17px/1 "IM Fell English",serif;color:#f8e6c0;background:#6b0f22;padding:10px 18px;border-radius:3px 12px 4px 10px;transform:rotate(-3deg);text-shadow:none;box-shadow:0 2px 6px rgba(60,10,20,.5)}
+.line{opacity:0;filter:blur(3px);-webkit-mask-image:linear-gradient(100deg,#000 45%,transparent 55%);mask-image:linear-gradient(100deg,#000 45%,transparent 55%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transition:opacity .6s,filter 1.2s,-webkit-mask-position 2s ease-out,mask-position 2s ease-out}
+.line.in{opacity:1;filter:none;-webkit-mask-position:0 0;mask-position:0 0}
+
+/* wax seal and twine */
+.tie{position:relative;z-index:3;height:0;width:100%;display:grid;place-items:center}
+.tie::before{content:"";position:absolute;width:3px;height:74px;top:-37px;background:repeating-linear-gradient(180deg,#8c1a2c 0 3px,#5e0f1d 3px 6px);transition:opacity .4s}
+.seal{position:relative;width:86px;height:86px;border:0;margin-top:-1px;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;
+  background:radial-gradient(circle at 50% 50%,transparent 0 46%,rgba(0,0,0,.25) 50%,transparent 56%),radial-gradient(circle at 35% 30%,#d43a5a,var(--wax) 50%,#5c0817);
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 -5px 8px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,160,170,.35);
+  display:grid;place-items:center;color:#5c0817;font:400 40px/1 "Pinyon Script",cursive;text-shadow:0 1px 0 rgba(255,170,180,.55),0 -1px 0 rgba(0,0,0,.4);filter:url(#rough-s);
+  animation:wobble 2.2s ease-in-out infinite;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s}
+@keyframes wobble{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+.tap{margin:56px 0 0;font-size:16px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+#letter.open .seal{transform:translateY(-140px) scale(1.4) rotate(220deg);opacity:0;pointer-events:none}
+#letter.open .tie::before{opacity:0}
+#letter.open .tap{display:none}
+#again{display:none;position:relative;z-index:10;margin:18px auto 0;border:1px solid rgba(255,255,255,.7);background:rgba(7,31,56,.45);color:#fff;border-radius:999px;padding:11px 24px;font-size:15px;backdrop-filter:blur(6px);animation:rise .8s both}
+#letter.read #again{display:block}
+
+/* music */
+#music{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(7,31,56,.4);backdrop-filter:blur(8px);color:#fff;display:none;place-items:center}
+#music.on{display:grid}
+#music .bars{display:flex;gap:3px;align-items:end;height:18px}
+#music .bars i{width:3px;height:30%;background:#fff;border-radius:2px}
+#music.playing .bars i{animation:eq .9s ease-in-out infinite}
+#music.playing .bars i:nth-child(2){animation-delay:-.3s}#music.playing .bars i:nth-child(3){animation-delay:-.6s}#music.playing .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+#nowplaying{position:fixed;top:calc(22px + env(safe-area-inset-top));right:72px;z-index:40;font-size:14px;color:#fff;background:rgba(7,31,56,.45);backdrop-filter:blur(8px);padding:6px 14px;border-radius:999px;opacity:0;transform:translateX(20px);transition:opacity .8s,transform .8s;pointer-events:none}
+#nowplaying.show{opacity:1;transform:none}
+
+@media (min-width:900px){#ask{place-items:center end;padding-right:7vw}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough-s" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter>
+</svg>
+
+<section class="stage" id="ask">
+  <div class="bg"></div>
+  <div class="card">
+    <h1 class="name" id="name" aria-label="Yvette">Yvette</h1>
+    <p class="q">will you be my date to dinner tonight?</p>
+    <div class="btns">
+      <button id="yes" type="button">Yes</button>
+      <button id="no" type="button">No</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="stage off" id="letter" aria-hidden="true">
+  <div class="bg"></div>
+  <div class="scroll">
+    <div class="roll" id="rollTop"></div>
+    <div class="tie"><button class="seal" id="seal" type="button" aria-label="Break the seal and open the letter">Y</button></div>
+    <div class="paper">
+      <div class="text">
+        <h2 class="line">My dearest Yvette,</h2>
+        <p class="line">Tonight, I get to walk into a room with you on my arm—and I don't think you understand how much that means to me. I've been looking forward to it all day, counting down the hours like a kid waiting for something good.</p>
+        <p class="line">I can't wait to see you. Not just look at you—though I know you'll take my breath away—but to be with you. To sit beside you, hear your laugh across the table, watch the way your eyes light up when you talk. Those are the moments I live for.</p>
+        <p class="line">Thank you for saying yes. Not just to tonight, but to me—to us, to all of it. I don't take it for granted. I thank God for bringing you into my life, because you are, without question, one of the best things that has ever happened to me.</p>
+        <p class="line">You are valued. You are appreciated. You are loved—deeply, intentionally, and more than these words can hold.</p>
+        <p class="line"><span class="date">Dinner · it's a date</span></p>
+        <p class="sign line">Forever yours</p>
+      </div>
+    </div>
+    <div class="roll" id="rollBottom"></div>
+    <p class="tap" id="tap">Tap the seal to open your letter</p>
+  </div>
+  <button id="again" type="button">Read it again</button>
+</section>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<button id="music" type="button" aria-label="Pause the song"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<div id="nowplaying">Until I Found You</div>
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ask = $('ask'), letter = $('letter'), yes = $('yes'), no = $('no'), hint = $('hint'), fx = $('fx');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const colors = ['#ff5f86', '#ff9fb6', '#e2335f', '#ffd1dc', '#ffffff'];
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+$('name').innerHTML = [...'Yvette'].map((c, i) => `<span style="animation-delay:${.35 + i * .12}s,${1.5 + i * .15}s">${c}</span>`).join('');
+
+function spawn(cls, css) {
+  const el = document.createElement('i');
+  el.className = cls;
+  el.style.cssText = css;
+  fx.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+}
+const heart = () => spawn('h', `left:${rnd(0, 100)}%;--s:${rnd(14, 40)}px;--d:${rnd(7, 14)}s;--x:${rnd(-80, 80)}px;--r:${rnd(-60, 60)}deg;--c:${colors[Math.floor(rnd(0, colors.length))]}`);
+const spark = () => spawn('spark', `left:${rnd(0, 100)}%;top:${rnd(0, 100)}%;--s:${rnd(8, 22)}px;--d:${rnd(1.2, 2.6)}s`);
+const petal = () => spawn('petal', `left:${rnd(-5, 100)}%;--s:${rnd(12, 22)}px;--d:${rnd(8, 14)}s;--x:${rnd(-120, 120)}px;--r:${rnd(-400, 400)}deg`);
+
+let mode = 'hearts', rate = 650;
+function loop() {
+  if (!reduce) {
+    if (mode === 'hearts') heart(); else petal();
+    if (Math.random() < .6) spark();
+  }
+  setTimeout(loop, rate);
+}
+loop();
+
+// the No button that won't be caught
+const lines = [
+  'Hmm, the button seems to have a mind of its own',
+  'Nope, try again',
+  'It really doesn\'t want to be pressed',
+  'Are you sure? Look how sweet Yes is',
+  'The No button has left the chat',
+  'Yes is right there, getting bigger…',
+  'Okay this is getting silly',
+  'You know you want to say yes',
+  'Resistance is futile, Yvette'
+];
+let tries = 0, spin = 0;
+function dodge(e) {
+  if (e) e.preventDefault();
+  tries++;
+  const r = no.getBoundingClientRect();
+  if (!no.classList.contains('loose')) {
+    no.style.left = r.left + 'px';
+    no.style.top = r.top + 'px';
+    no.classList.add('loose');
+    no.offsetWidth;
+  }
+  const pad = 16, w = r.width, h = r.height, yr = yes.getBoundingClientRect();
+  let x, y, n = 0;
+  do {
+    x = pad + Math.random() * (innerWidth - w - pad * 2);
+    y = pad + Math.random() * (innerHeight - h - pad * 2);
+    n++;
+  } while (n < 30 && (Math.hypot(x - r.left, y - r.top) < 140 ||
+    (x < yr.right + 20 && x + w > yr.left - 20 && y < yr.bottom + 20 && y + h > yr.top - 20)));
+  spin += 360 + Math.random() * 360;
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+  no.style.transform = `rotate(${spin}deg) scale(${Math.max(.55, 1 - tries * .05)})`;
+  hint.textContent = lines[(tries - 1) % lines.length];
+  yes.style.transform = `scale(${Math.min(1.9, 1 + tries * .09)})`;
+}
+no.addEventListener('pointerenter', dodge);
+no.addEventListener('pointerdown', dodge);
+no.addEventListener('touchstart', dodge, { passive: false });
+no.addEventListener('click', dodge);
+no.addEventListener('focus', () => { if (tries) dodge(); });
+
+// music
+const song = $('song'), mbtn = $('music');
+let hasSong = false;
+song.addEventListener('canplay', () => { hasSong = true; }, { once: true });
+song.addEventListener('error', () => { hasSong = false; mbtn.classList.remove('on'); });
+function fadeIn() {
+  song.volume = 0;
+  const t = setInterval(() => { song.volume = Math.min(1, song.volume + .05); if (song.volume >= 1) clearInterval(t); }, 150);
+}
+function startSong() {
+  song.play().then(() => {
+    fadeIn();
+    mbtn.classList.add('on', 'playing');
+    $('nowplaying').classList.add('show');
+    setTimeout(() => $('nowplaying').classList.remove('show'), 5000);
+  }).catch(() => {});
+}
+song.addEventListener('playing', () => { mbtn.classList.add('on', 'playing'); mbtn.setAttribute('aria-label', 'Pause the song'); });
+song.addEventListener('pause', () => { mbtn.classList.remove('playing'); mbtn.setAttribute('aria-label', 'Play the song'); });
+mbtn.addEventListener('click', () => { if (song.paused) song.play().catch(() => {}); else song.pause(); });
+
+// YES
+function burst(cx, cy, count) {
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement('i');
+    b.className = 'burst';
+    const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * Math.max(innerWidth, innerHeight) * .45;
+    b.style.cssText = `left:${cx - 9}px;top:${cy - 9}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${rnd(-270, 270)}deg;--c:${colors[i % colors.length]}`;
+    document.body.appendChild(b);
+    b.addEventListener('animationend', () => b.remove());
+  }
+}
+function showLetter(instant) {
+  ask.classList.add('off');
+  no.style.display = 'none';
+  letter.classList.remove('off');
+  letter.setAttribute('aria-hidden', 'false');
+  mode = 'petals'; rate = 420;
+  setTimeout(() => letter.classList.add('show'), instant ? 0 : 1400);
+  try { window.claude?.hot?.snapshot(() => ({ stage: 'letter' })); } catch (e) {}
+}
+yes.addEventListener('click', () => {
+  startSong();
+  const r = yes.getBoundingClientRect();
+  if (!reduce) { burst(r.left + r.width / 2, r.top + r.height / 2, 70); for (let i = 0; i < 25; i++) setTimeout(heart, i * 40); }
+  rate = 140;
+  hint.textContent = 'YAY!';
+  setTimeout(() => showLetter(false), 1300);
+});
+
+// break the seal, unroll the scroll
+const paras = [...letter.querySelectorAll('.line')];
+const rolls = [$('rollTop'), $('rollBottom')];
+function openScroll() {
+  if (letter.classList.contains('open')) return;
+  const s = $('seal').getBoundingClientRect();
+  if (!reduce) { burst(s.left + s.width / 2, s.top + s.height / 2, 40); for (let i = 0; i < 20; i++) setTimeout(spark, i * 50); }
+  if (song.paused && hasSong) startSong();
+  letter.classList.add('open');
+  rolls.forEach(r => r.classList.add('turn'));
+  setTimeout(() => rolls.forEach(r => r.classList.remove('turn')), 3000);
+  paras.forEach((p, i) => setTimeout(() => p.classList.add('in'), 1800 + i * 1300));
+  setTimeout(() => letter.classList.add('read'), 1800 + paras.length * 1300);
+}
+$('seal').addEventListener('click', openScroll);
+$('again').addEventListener('click', () => {
+  letter.classList.remove('open', 'read');
+  paras.forEach(p => p.classList.remove('in'));
+  setTimeout(openScroll, 1200);
+});
+
+const start = d => { if (d && d.stage === 'letter') showLetter(true); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
